@@ -1228,20 +1228,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
         </div>
 
-        <div class="filter-row" id="filterRow">
-            <div class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">
-                <i class="fa-solid fa-border-all"></i> Tout
-            </div>
-            <div class="filter-btn" data-cat="120U" onclick="setCategory('120U', this)">
-                <i class="fa-solid fa-fire"></i> 120U
-            </div>
-            <div class="filter-btn" data-cat="H" onclick="setCategory('H', this)">
-                <i class="fa-solid fa-gem"></i> H
-            </div>
-            <div class="filter-btn" data-cat="C" onclick="setCategory('C', this)">
-                <i class="fa-solid fa-snowflake"></i> C
-            </div>
-        </div>
+        <div class="filter-row" id="filterRow"></div>
 
         <div class="section-title">LA CARTE DU CLUB</div>
         <div class="products-grid" id="productsGrid"></div>
@@ -1491,6 +1478,16 @@
         <!-- TAB PRODUITS -->
         <div id="admin-tab-products" class="admin-panel" style="display:none;">
             <div class="admin-section">
+                <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--accent);">Noms des catégories</h3>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="adminCat1" placeholder="Catégorie 1 (ex: 120U)" style="width:100%; background:var(--bg-surface); border:1px solid var(--border-light); padding:10px 12px; border-radius:12px; color:var(--text-main); outline:none;">
+                    <input type="text" id="adminCat2" placeholder="Catégorie 2 (ex: H)" style="width:100%; background:var(--bg-surface); border:1px solid var(--border-light); padding:10px 12px; border-radius:12px; color:var(--text-main); outline:none;">
+                    <input type="text" id="adminCat3" placeholder="Catégorie 3 (ex: C)" style="width:100%; background:var(--bg-surface); border:1px solid var(--border-light); padding:10px 12px; border-radius:12px; color:var(--text-main); outline:none;">
+                </div>
+                <button class="btn-primary" onclick="saveCategoryLabels()">Enregistrer les noms</button>
+            </div>
+
+            <div class="admin-section">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                     <h3 style="font-size:0.95rem; color:var(--accent);">Gestion du menu</h3>
                     <button class="btn-primary" onclick="openAdminProductForm()" style="width:auto; padding:8px 14px; font-size:0.78rem;">+ Ajouter</button>
@@ -1506,11 +1503,7 @@
                 <div style="display:flex; gap:10px;">
                     <div class="form-group" style="flex:1;">
                         <label>Catégorie</label>
-                        <select id="adminProdCat">
-                            <option value="120U">120U</option>
-                            <option value="H">H</option>
-                            <option value="C">C</option>
-                        </select>
+                        <select id="adminProdCat"></select>
                     </div>
                     <div class="form-group" style="flex:1;">
                         <label>Badge (optionnel)</label>
@@ -1577,7 +1570,7 @@
             <i class="fa-solid fa-xmark close-modal" onclick="closeModal('pinModal')"></i>
             <i class="fa-solid fa-shield-halved" style="font-size:2.2rem; color:var(--accent); margin-bottom:10px;"></i>
             <h3 style="margin-bottom:6px; font-weight:900;">Accès Administrateur</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">Entrez le code PIN</b></p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">Entrez le code PIN</p>
             <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" style="width:100%; text-align:center; letter-spacing:8px; font-size:1.3rem; font-weight:900; padding:13px; border-radius:14px; background:var(--bg-card); border:1px solid var(--border-neon); color:#fff; margin-bottom:14px; outline:none;">
             <button class="btn-primary" onclick="verifyAdminPin()">Déverrouiller</button>
         </div>
@@ -1731,6 +1724,11 @@
                 telegram: "https://t.me/paul3300",
                 potato: "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww"
             },
+            categories: {
+                "120U": "120U",
+                "H": "H",
+                "C": "C"
+            },
             products: [
                 {
                     id: "p1", nom: "120U Krusty KREME 🇲🇦", cat: "120U", badge: "TOP VENTE",
@@ -1877,7 +1875,7 @@
         }
 
         /* =========================================
-           4. PERSISTANCE, THÈME & BRANDING
+           4. PERSISTANCE, THÈME, CATÉGORIES & BRANDING
         ========================================= */
         function loadState() {
             try {
@@ -1908,6 +1906,60 @@
             document.getElementById("shareLinkPotato").innerText = potatoUrl;
         }
 
+        function applyCategoryLabels() {
+            const cats = state.categories || { "120U": "120U", "H": "H", "C": "C" };
+            const filterRow = document.getElementById("filterRow");
+            if (filterRow) {
+                filterRow.innerHTML = `
+                    <div class="filter-btn ${activeCat === 'all' ? 'active' : ''}" data-cat="all" onclick="setCategory('all', this)">
+                        <i class="fa-solid fa-border-all"></i> Tout
+                    </div>
+                    <div class="filter-btn ${activeCat === '120U' ? 'active' : ''}" data-cat="120U" onclick="setCategory('120U', this)">
+                        <i class="fa-solid fa-fire"></i> ${cats["120U"] || "120U"}
+                    </div>
+                    <div class="filter-btn ${activeCat === 'H' ? 'active' : ''}" data-cat="H" onclick="setCategory('H', this)">
+                        <i class="fa-solid fa-gem"></i> ${cats["H"] || "H"}
+                    </div>
+                    <div class="filter-btn ${activeCat === 'C' ? 'active' : ''}" data-cat="C" onclick="setCategory('C', this)">
+                        <i class="fa-solid fa-snowflake"></i> ${cats["C"] || "C"}
+                    </div>`;
+            }
+
+            const sel = document.getElementById("adminProdCat");
+            if (sel) {
+                const curVal = sel.value || "120U";
+                sel.innerHTML = `
+                    <option value="120U">${cats["120U"] || "120U"}</option>
+                    <option value="H">${cats["H"] || "H"}</option>
+                    <option value="C">${cats["C"] || "C"}</option>`;
+                sel.value = curVal;
+            }
+        }
+
+        async function saveCategoryLabels() {
+            state.categories = {
+                "120U": document.getElementById("adminCat1").value.trim() || "120U",
+                "H": document.getElementById("adminCat2").value.trim() || "H",
+                "C": document.getElementById("adminCat3").value.trim() || "C"
+            };
+            if (db) {
+                try {
+                    await db.collection("settings").doc("config").set(
+                        { theme: state.theme, settings: state.settings, categories: state.categories },
+                        { merge: true }
+                    );
+                } catch (err) {
+                    console.warn("Erreur sauvegarde catégories Firestore :", err);
+                }
+            }
+            saveState();
+            applyCategoryLabels();
+            renderProducts();
+            renderAdminProductList();
+            playSound("success");
+            showToast("Noms des catégories mis à jour !");
+        }
+
         async function loadFirebaseData() {
             if (!db) return;
             try {
@@ -1918,6 +1970,7 @@
                     const cfg = configSnap.data();
                     if (cfg.theme && THEMES[cfg.theme]) state.theme = cfg.theme;
                     if (cfg.settings) state.settings = { ...state.settings, ...cfg.settings };
+                    if (cfg.categories) state.categories = { ...state.categories, ...cfg.categories };
                 }
                 const prodSnap = await db.collection("products").get();
                 if (!prodSnap.empty) {
@@ -1928,6 +1981,7 @@
                 saveState();
                 applyTheme(state.theme);
                 applyBrandingAndLinks();
+                applyCategoryLabels();
                 renderProducts();
                 if (document.getElementById("page-admin").classList.contains("active")) {
                     populateAdminFields();
@@ -1987,7 +2041,8 @@
             }
             grid.innerHTML = list.map(p => {
                 const minPx = (p.tarifs && p.tarifs.length) ? Math.min(...p.tarifs.map(t => t.px)) : 0;
-                let mediaHtml = `<div class="product-placeholder"><i class="fa-solid fa-gem"></i><span>${p.cat}</span></div>`;
+                const catLabel = (state.categories && state.categories[p.cat]) || p.cat;
+                let mediaHtml = `<div class="product-placeholder"><i class="fa-solid fa-gem"></i><span>${catLabel}</span></div>`;
                 if (p.video) mediaHtml = `<video src="${p.video}" muted playsinline loop autoplay></video><div class="video-indicator"><i class="fa-solid fa-play"></i></div>`;
                 else if (p.img) mediaHtml = `<img src="${p.img}" alt="${p.nom}" loading="lazy">`;
                 return `
@@ -2017,10 +2072,11 @@
             if (curProd.badge) { badgeEl.style.display = "inline-block"; badgeEl.innerText = curProd.badge; }
             else badgeEl.style.display = "none";
 
+            const catLabel = (state.categories && state.categories[curProd.cat]) || curProd.cat;
             const mediaBox = document.getElementById("detailMediaContainer");
             if (curProd.video) mediaBox.innerHTML = `<video src="${curProd.video}" controls playsinline autoplay loop></video>`;
             else if (curProd.img) mediaBox.innerHTML = `<img src="${curProd.img}" alt="${curProd.nom}">`;
-            else mediaBox.innerHTML = `<div class="product-placeholder"><i class="fa-solid fa-gem" style="font-size:3.5rem;"></i><span>${curProd.cat}</span></div>`;
+            else mediaBox.innerHTML = `<div class="product-placeholder"><i class="fa-solid fa-gem" style="font-size:3.5rem;"></i><span>${catLabel}</span></div>`;
 
             const gBox = document.getElementById("detailGrammage");
             const tarifs = curProd.tarifs || [];
@@ -2169,7 +2225,6 @@
             if (promoApplied && discount > 0) msg += `\nRemise (${state.settings.promoCode}) : -${formatEur(discount)}`;
             msg += `\nTOTAL : ${formatEur(total)}`;
 
-            // Copie la commande puis redirige vers Telegram avec le message pré-rempli
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(msg).catch(() => {});
             }
@@ -2185,7 +2240,7 @@
         }
 
         /* =========================================
-           7. ADMIN PANEL (PIN, THEMES, PRODUITS, LIENS)
+           7. ADMIN PANEL (PIN, THEMES, CATÉGORIES, PRODUITS, LIENS)
         ========================================= */
         function openPinModal() {
             playSound("click");
@@ -2231,6 +2286,10 @@
         function populateAdminFields() {
             renderThemeGrid();
             renderAdminProductList();
+            const cats = state.categories || { "120U": "120U", "H": "H", "C": "C" };
+            document.getElementById("adminCat1").value = cats["120U"] || "120U";
+            document.getElementById("adminCat2").value = cats["H"] || "H";
+            document.getElementById("adminCat3").value = cats["C"] || "C";
             document.getElementById("adminLinkTg").value = state.links.telegram || "https://t.me/paul3300";
             document.getElementById("adminLinkPotato").value = state.links.potato || "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww";
             document.getElementById("adminClubTitle").value = state.settings.clubTitle || "";
@@ -2246,20 +2305,24 @@
         function renderAdminProductList() {
             const c = document.getElementById("adminProductList");
             if (!c) return;
-            c.innerHTML = state.products.map(p => `
+            c.innerHTML = state.products.map(p => {
+                const catLabel = (state.categories && state.categories[p.cat]) || p.cat;
+                return `
                 <div class="admin-list-item">
                     <div>
                         <h4>${p.nom}</h4>
-                        <span style="font-size:0.72rem; color:var(--text-muted);">${p.cat} • ${(p.tarifs || []).length} tarif(s)</span>
+                        <span style="font-size:0.72rem; color:var(--text-muted);">${catLabel} • ${(p.tarifs || []).length} tarif(s)</span>
                     </div>
                     <div class="admin-actions">
                         <button onclick="editAdminProduct('${p.id}')" style="color:var(--accent);"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteAdminProduct('${p.id}')" style="color:#ff4d4d;"><i class="fa-solid fa-trash"></i></button>
                     </div>
-                </div>`).join("");
+                </div>`;
+            }).join("");
         }
 
         function openAdminProductForm() {
+            applyCategoryLabels();
             document.getElementById("adminFormTitle").innerText = "Ajouter un produit";
             document.getElementById("adminProdId").value = "";
             document.getElementById("adminProdNom").value = "";
@@ -2280,6 +2343,7 @@
         function editAdminProduct(id) {
             const p = state.products.find(x => x.id === id);
             if (!p) return;
+            applyCategoryLabels();
             document.getElementById("adminFormTitle").innerText = "Modifier un produit";
             document.getElementById("adminProdId").value = p.id;
             document.getElementById("adminProdNom").value = p.nom;
@@ -2386,7 +2450,7 @@
             state.settings.promoPct = parseFloat(document.getElementById("adminPromoPct").value) || 0;
             state.settings.pinCode = document.getElementById("adminPinCode").value.trim() || "2468";
             if (db) {
-                try { await db.collection("settings").doc("config").set({ theme: state.theme, settings: state.settings }, { merge: true }); }
+                try { await db.collection("settings").doc("config").set({ theme: state.theme, settings: state.settings, categories: state.categories }, { merge: true }); }
                 catch (err) { console.warn("Erreur sauvegarde config Firestore :", err); }
             }
             saveState(); applyBrandingAndLinks();
@@ -2396,6 +2460,7 @@
         function resetAllData() {
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
             saveState(); applyTheme(state.theme); applyBrandingAndLinks();
+            applyCategoryLabels();
             renderProducts(); populateAdminFields();
             playSound("success"); showToast("Menu & paramètres réinitialisés");
         }
@@ -2417,6 +2482,7 @@
             }
             applyTheme(state.theme);
             applyBrandingAndLinks();
+            applyCategoryLabels();
             renderProducts();
             updateCart();
             loadFirebaseData();
