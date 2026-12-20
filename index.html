@@ -100,7 +100,7 @@
         }
 
         /* =========================================
-           TOP BAR (STATUT + SON + INSTALL)
+           TOP BAR (STATUT + SON + ADMIN)
         ========================================= */
         .top-utility-bar {
             display: flex;
@@ -175,7 +175,7 @@
         .icon-pill-btn:active { transform: scale(0.93); }
 
         /* =========================================
-           TITRE NÉON & BANNIÈRE LOGO SVG
+           TITRE NÉON & BANNIÈRE LOGO
         ========================================= */
         .hero-brand {
             text-align: center;
@@ -921,7 +921,7 @@
         }
 
         /* =========================================
-           ADMIN PANEL ULTRA OPTIMISÉ
+           ADMIN PANEL
         ========================================= */
         .admin-tabs {
             display: flex;
@@ -1214,9 +1214,6 @@
         </div>
 
         <div class="banner-box" id="bannerBox">
-            <!-- =================================================================
-                 COLLEZ L'URL DE VOTRE LOGO ICI (format carré recommandé) :
-            ================================================================== -->
             <img id="clubLogoImg" src="https://raw.githubusercontent.com/miniappprem/image/f04c93ba00a3aeaa0286bbfa5961861480981476/IMG_5993.jpeg" alt="Le Plan Bordelais" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.src='https://placehold.co/600x600/040812/00A3FF?text=LE+PLAN+BORDELAIS'">
         </div>
 
@@ -1256,20 +1253,14 @@
     <div id="page-reseaux" class="page">
         <div class="section-title" style="margin-top: 8px;">LIENS OFFICIELS</div>
         <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; line-height: 1.5;">
-            Rejoignez nos canaux officiels pour ne manquer aucune nouveauté, réassort ou offre exclusive du Private Club.
+            Rejoignez notre canal officiel ou contactez-nous directement sur Telegram pour toute commande ou question.
         </p>
         <div style="display:flex; flex-direction:column; gap:14px;">
-            <a id="link-tg-btn" href="#" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #2481cc, #17629e); color:#fff; box-shadow: 0 8px 24px rgba(36,129,204,0.4);">
-                <i class="fa-brands fa-telegram" style="font-size:1.35rem;"></i> CANAL TELEGRAM
-            </a>
-            <a id="link-potato-btn" href="#" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #FF8C00, #c96f00); color:#fff; box-shadow: 0 8px 24px rgba(255,140,0,0.38);">
+            <a id="link-potato-btn" href="https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #FF8C00, #c96f00); color:#fff; box-shadow: 0 8px 24px rgba(255,140,0,0.38);">
                 <i class="fa-solid fa-comment-dots" style="font-size:1.25rem;"></i> CANAL POTATO
             </a>
-            <a id="link-signal-btn" href="#" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #3A76F0, #2557bd); color:#fff; box-shadow: 0 8px 24px rgba(58,118,240,0.38);">
-                <i class="fa-solid fa-comment-sms" style="font-size:1.25rem;"></i> CONTACT SIGNAL
-            </a>
-            <a id="link-wa-btn" href="#" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #25D366, #128C7E); color:#fff; box-shadow: 0 8px 24px rgba(37,211,102,0.38);">
-                <i class="fa-brands fa-whatsapp" style="font-size:1.35rem;"></i> SUPPORT WHATSAPP
+            <a id="link-tg-btn" href="https://t.me/paul3300" target="_blank" class="btn-primary" onclick="playSound('click')" style="background: linear-gradient(135deg, #2481cc, #17629e); color:#fff; box-shadow: 0 8px 24px rgba(36,129,204,0.4);">
+                <i class="fa-brands fa-telegram" style="font-size:1.35rem;"></i> CONTACT TELEGRAM
             </a>
         </div>
     </div>
@@ -1346,8 +1337,8 @@
                 <div class="summary-row total"><span>TOTAL À PAYER</span><span id="checkoutFinalTotal" style="color:var(--accent);">0,00 €</span></div>
             </div>
 
-            <button type="submit" class="btn-primary" style="background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; box-shadow:0 8px 24px rgba(37,211,102,0.38);">
-                <i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i> ENVOYER LA COMMANDE
+            <button type="submit" class="btn-primary" style="background:linear-gradient(135deg,#2481cc,#17629e); color:#fff; box-shadow:0 8px 24px rgba(36,129,204,0.4);">
+                <i class="fa-brands fa-telegram" style="font-size:1.25rem;"></i> COMMANDER SUR TELEGRAM
             </button>
         </form>
     </div>
@@ -1547,10 +1538,8 @@
         <div id="admin-tab-links" class="admin-panel" style="display:none;">
             <div class="admin-section">
                 <h3 style="font-size:0.95rem; margin-bottom:14px; color:var(--accent);">Liens Officiels</h3>
-                <div class="form-group"><label>Canal Telegram</label><input type="text" id="adminLinkTg"></div>
                 <div class="form-group"><label>Canal Potato</label><input type="text" id="adminLinkPotato"></div>
-                <div class="form-group"><label>Contact Signal</label><input type="text" id="adminLinkSignal"></div>
-                <div class="form-group"><label>Numéro WhatsApp (commandes, ex: 33600000000)</label><input type="text" id="adminLinkWa"></div>
+                <div class="form-group"><label>Contact Telegram (commandes & support)</label><input type="text" id="adminLinkTg"></div>
                 <button class="btn-primary" onclick="saveAdminLinks()">Enregistrer les liens</button>
             </div>
         </div>
@@ -1588,7 +1577,7 @@
             <i class="fa-solid fa-xmark close-modal" onclick="closeModal('pinModal')"></i>
             <i class="fa-solid fa-shield-halved" style="font-size:2.2rem; color:var(--accent); margin-bottom:10px;"></i>
             <h3 style="margin-bottom:6px; font-weight:900;">Accès Administrateur</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">Entrez le code PIN (défaut : <b>2468</b>)</p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">Entrez le code PIN</b></p>
             <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" style="width:100%; text-align:center; letter-spacing:8px; font-size:1.3rem; font-weight:900; padding:13px; border-radius:14px; background:var(--bg-card); border:1px solid var(--border-neon); color:#fff; margin-bottom:14px; outline:none;">
             <button class="btn-primary" onclick="verifyAdminPin()">Déverrouiller</button>
         </div>
@@ -1599,10 +1588,10 @@
             <i class="fa-solid fa-xmark close-modal" onclick="closeModal('shareModal')"></i>
             <h3 style="color:var(--accent); margin-bottom:6px; font-weight:900;">INVITE UN AMI</h3>
             <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Partage nos liens officiels et gagne <b>20€ de remise</b> dès la première commande de ton ami.</p>
-            <div style="text-align:left; font-size:0.78rem; font-weight:800;">Telegram :</div>
-            <div class="copy-link-box"><span id="shareLinkTg"></span><button class="copy-btn" onclick="copyText('shareLinkTg')">Copier</button></div>
             <div style="text-align:left; font-size:0.78rem; font-weight:800;">Potato :</div>
             <div class="copy-link-box"><span id="shareLinkPotato"></span><button class="copy-btn" onclick="copyText('shareLinkPotato')">Copier</button></div>
+            <div style="text-align:left; font-size:0.78rem; font-weight:800;">Telegram :</div>
+            <div class="copy-link-box"><span id="shareLinkTg"></span><button class="copy-btn" onclick="copyText('shareLinkTg')">Copier</button></div>
         </div>
     </div>
 
@@ -1725,7 +1714,7 @@
         };
 
         /* =========================================
-           2. DONNÉES PAR DÉFAUT (MENU EXACT)
+           2. DONNÉES PAR DÉFAUT
         ========================================= */
         const DEFAULT_STATE = {
             theme: "default",
@@ -1739,100 +1728,44 @@
                 pinCode: "2468"
             },
             links: {
-                telegram: "https://t.me/+aPu5bEmOoII5YzNk",
-                potato: "https://tato.im/joinchat/I7Z5-Wb56h3v3V8gZsNazA",
-                signal: "https://signal.me/#eu/qxCb4UWEanjbxtgA371GSq9uxTnUiYWWBgt_mCHAytGKF6wtRbpKj5mHCQdNCHJU",
-                whatsapp: "33600000000"
+                telegram: "https://t.me/paul3300",
+                potato: "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww"
             },
             products: [
                 {
-                    id: "p1",
-                    nom: "120U Krusty KREME 🇲🇦",
-                    cat: "120U",
-                    badge: "TOP VENTE",
-                    desc: "Extraction 120u sélectionnée, texture crémeuse et parfum intense.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "10G", px: 50 },
-                        { p: "25G", px: 100 },
-                        { p: "50G", px: 180 }
-                    ]
+                    id: "p1", nom: "120U Krusty KREME 🇲🇦", cat: "120U", badge: "TOP VENTE",
+                    desc: "Extraction 120u sélectionnée, texture crémeuse et parfum intense.", img: "", video: "",
+                    tarifs: [{ p: "10G", px: 50 }, { p: "25G", px: 100 }, { p: "50G", px: 180 }]
                 },
                 {
-                    id: "p2",
-                    nom: "120U PREMIUM VENEZIA 🇲🇦",
-                    cat: "120U",
-                    badge: "PREMIUM",
-                    desc: "Finition soignée, arômes riches et qualité constante du club.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "10G", px: 60 },
-                        { p: "20G", px: 100 },
-                        { p: "50G", px: 170 }
-                    ]
+                    id: "p2", nom: "120U PREMIUM VENEZIA 🇲🇦", cat: "120U", badge: "PREMIUM",
+                    desc: "Finition soignée, arômes riches et qualité constante du club.", img: "", video: "",
+                    tarifs: [{ p: "10G", px: 60 }, { p: "20G", px: 100 }, { p: "50G", px: 170 }]
                 },
                 {
-                    id: "p3",
-                    nom: "120U PREMIUM BY SUPER MOTION 🇲🇦",
-                    cat: "120U",
-                    badge: "EXCLUSIF",
-                    desc: "Édition Super Motion ultra propre, très appréciée par nos membres VIP.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "10G", px: 60 },
-                        { p: "20G", px: 100 },
-                        { p: "50G", px: 170 }
-                    ]
+                    id: "p3", nom: "120U PREMIUM BY SUPER MOTION 🇲🇦", cat: "120U", badge: "EXCLUSIF",
+                    desc: "Édition Super Motion ultra propre, très appréciée par nos membres VIP.", img: "", video: "",
+                    tarifs: [{ p: "10G", px: 60 }, { p: "20G", px: 100 }, { p: "50G", px: 170 }]
                 },
                 {
-                    id: "p4",
-                    nom: "H 1/4 🇦🇫",
-                    cat: "H",
-                    badge: "SÉLECTION",
-                    desc: "Qualité 1/4 sélectionnée avec soin. Disponible en 5G et 10G.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "5G", px: 90 },
-                        { p: "10G", px: 150 }
-                    ]
+                    id: "p4", nom: "H 1/4 🇦🇫", cat: "H", badge: "SÉLECTION",
+                    desc: "Qualité 1/4 sélectionnée avec soin. Disponible en 5G et 10G.", img: "", video: "",
+                    tarifs: [{ p: "5G", px: 90 }, { p: "10G", px: 150 }]
                 },
                 {
-                    id: "p5",
-                    nom: "H 1/2 🇦🇫",
-                    cat: "H",
-                    badge: "VIP",
-                    desc: "Qualité supérieure 1/2 pour les connaisseurs exigeants.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "5G", px: 150 },
-                        { p: "10G", px: 250 }
-                    ]
+                    id: "p5", nom: "H 1/2 🇦🇫", cat: "H", badge: "VIP",
+                    desc: "Qualité supérieure 1/2 pour les connaisseurs exigeants.", img: "", video: "",
+                    tarifs: [{ p: "5G", px: 150 }, { p: "10G", px: 250 }]
                 },
                 {
-                    id: "p6",
-                    nom: "C 🇨🇴",
-                    cat: "C",
-                    badge: "TOP",
-                    desc: "Origine sélectionnée, disponible de 1G à 10G.",
-                    img: "",
-                    video: "",
-                    tarifs: [
-                        { p: "1G", px: 50 },
-                        { p: "2G", px: 90 },
-                        { p: "3G", px: 180 },
-                        { p: "5G", px: 200 },
-                        { p: "10G", px: 320 }
-                    ]
+                    id: "p6", nom: "C 🇨🇴", cat: "C", badge: "TOP",
+                    desc: "Origine sélectionnée, disponible de 1G à 10G.", img: "", video: "",
+                    tarifs: [{ p: "1G", px: 50 }, { p: "2G", px: 90 }, { p: "3G", px: 180 }, { p: "5G", px: 200 }, { p: "10G", px: 320 }]
                 }
             ]
         };
 
-        const STORAGE_KEY = "le_plan_bordelais_state_v1";
+        const STORAGE_KEY = "le_plan_bordelais_state_v2";
         let state = loadState();
         let activeCat = "all";
         let cart = [];
@@ -1848,8 +1781,12 @@
         let tgUserTag = "Client";
 
         /* =========================================
-           3. AUDIO SYNTHÉTISÉ (WEB AUDIO API) + HAPTICS
+           3. UTILITAIRES, AUDIO, TOASTS & MODALS
         ========================================= */
+        function formatEur(val) {
+            return Number(val || 0).toFixed(2).replace(".", ",") + " €";
+        }
+
         function playSound(type = "click") {
             if (tg?.HapticFeedback) {
                 try {
@@ -1867,35 +1804,25 @@
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-
                 if (type === "click") {
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(620, now);
+                    osc.type = "sine"; osc.frequency.setValueAtTime(620, now);
                     osc.frequency.exponentialRampToValueAtTime(340, now + 0.055);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
                     osc.start(now); osc.stop(now + 0.06);
                 } else if (type === "cart") {
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now);
                     osc.frequency.setValueAtTime(659.25, now + 0.06);
-                    gain.gain.setValueAtTime(0.1, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
                     osc.start(now); osc.stop(now + 0.18);
                 } else if (type === "success") {
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.07);
-                    osc.frequency.setValueAtTime(783.99, now + 0.14);
-                    gain.gain.setValueAtTime(0.11, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.07); osc.frequency.setValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
                     osc.start(now); osc.stop(now + 0.3);
                 } else if (type === "error") {
-                    osc.type = "sawtooth";
-                    osc.frequency.setValueAtTime(180, now);
+                    osc.type = "sawtooth"; osc.frequency.setValueAtTime(180, now);
                     osc.frequency.linearRampToValueAtTime(120, now + 0.16);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
                     osc.start(now); osc.stop(now + 0.18);
                 }
             } catch (e) {}
@@ -1903,16 +1830,54 @@
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            const btn = document.getElementById("soundToggleBtn");
-            const icon = document.getElementById("soundIcon");
-            btn.classList.toggle("active", soundEnabled);
-            icon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+            document.getElementById("soundToggleBtn").classList.toggle("active", soundEnabled);
+            document.getElementById("soundIcon").className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
             if (soundEnabled) playSound("click");
             showToast(soundEnabled ? "Sons activés" : "Sons coupés", soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark");
         }
 
+        function showToast(msg, icon = "fa-solid fa-circle-check") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            el.className = "toast";
+            el.innerHTML = `<i class="${icon}"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 2900);
+        }
+
+        function openModal(id) { document.getElementById(id)?.classList.add("active"); }
+        function closeModal(id) { document.getElementById(id)?.classList.remove("active"); }
+
+        function installToHomeScreen() { playSound("click"); openModal("installModal"); }
+
+        function toggleAccordion(el) {
+            playSound("click");
+            el.classList.toggle("active");
+        }
+
+        function copyText(spanId) {
+            const text = document.getElementById(spanId)?.innerText || "";
+            if (!text) return;
+            navigator.clipboard?.writeText(text).then(() => {
+                playSound("success");
+                showToast("Lien copié !");
+            }).catch(() => {
+                showToast("Copiez le lien manuellement", "fa-solid fa-circle-info");
+            });
+        }
+
+        function switchPage(pageId) {
+            playSound("click");
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById(`page-${pageId}`)?.classList.add("active");
+            document.querySelectorAll(".nav-item").forEach(n => {
+                n.classList.toggle("active", n.dataset.page === pageId);
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         /* =========================================
-           4. PERSISTANCE & INITIALISATION
+           4. PERSISTANCE, THÈME & BRANDING
         ========================================= */
         function loadState() {
             try {
@@ -1926,33 +1891,40 @@
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         }
 
+        function applyBrandingAndLinks() {
+            document.getElementById("clubTitle").innerText = state.settings.clubTitle || "LE PLAN BORDELAIS";
+            document.getElementById("clubSubtitle").innerText = state.settings.clubSubtitle || "— PRIVATE CLUB —";
+            document.getElementById("statusText").innerText = state.settings.statusText || "CLUB OUVERT • 24/7";
+            if (state.settings.logoUrl) {
+                document.getElementById("clubLogoImg").src = state.settings.logoUrl;
+            }
+            const tgUrl = state.links.telegram || "https://t.me/paul3300";
+            const potatoUrl = state.links.potato || "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww";
+            const tgBtn = document.getElementById("link-tg-btn");
+            const potBtn = document.getElementById("link-potato-btn");
+            if (tgBtn) tgBtn.href = tgUrl;
+            if (potBtn) potBtn.href = potatoUrl;
+            document.getElementById("shareLinkTg").innerText = tgUrl;
+            document.getElementById("shareLinkPotato").innerText = potatoUrl;
+        }
+
         async function loadFirebaseData() {
             if (!db) return;
             try {
-                // 1. Charger les liens (settings/links)
                 const linksSnap = await db.collection("settings").doc("links").get();
-                if (linksSnap.exists) {
-                    state.links = { ...state.links, ...linksSnap.data() };
-                }
-
-                // 2. Charger la config & le thème actif (settings/config)
+                if (linksSnap.exists) state.links = { ...state.links, ...linksSnap.data() };
                 const configSnap = await db.collection("settings").doc("config").get();
                 if (configSnap.exists) {
                     const cfg = configSnap.data();
                     if (cfg.theme && THEMES[cfg.theme]) state.theme = cfg.theme;
                     if (cfg.settings) state.settings = { ...state.settings, ...cfg.settings };
                 }
-
-                // 3. Charger les produits (collection "products")
                 const prodSnap = await db.collection("products").get();
                 if (!prodSnap.empty) {
                     const loadedProducts = [];
-                    prodSnap.forEach(doc => {
-                        loadedProducts.push({ id: doc.id, ...doc.data() });
-                    });
+                    prodSnap.forEach(doc => loadedProducts.push({ id: doc.id, ...doc.data() }));
                     state.products = loadedProducts;
                 }
-
                 saveState();
                 applyTheme(state.theme);
                 applyBrandingAndLinks();
@@ -1983,16 +1955,254 @@
                 container.appendChild(p);
             }
             renderThemeGrid();
-
             if (syncRemote && db) {
                 try {
-                    await db.collection("settings").doc("config").set(
-                        { theme: themeKey, settings: state.settings },
-                        { merge: true }
-                    );
-                } catch (err) {
-                    console.warn("Erreur sauvegarde thème Firestore :", err);
-                }
+                    await db.collection("settings").doc("config").set({ theme: themeKey, settings: state.settings }, { merge: true });
+                } catch (err) { console.warn("Erreur sauvegarde thème Firestore :", err); }
+            }
+        }
+
+        /* =========================================
+           5. BOUTIQUE & DÉTAIL PRODUIT
+        ========================================= */
+        function setCategory(cat, el) {
+            playSound("click");
+            activeCat = cat;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            el.classList.add("active");
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+            const list = state.products.filter(p => {
+                const matchCat = activeCat === "all" || p.cat === activeCat;
+                const matchSearch = !q || p.nom.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+            if (list.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted);">Aucun produit trouvé.</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(p => {
+                const minPx = (p.tarifs && p.tarifs.length) ? Math.min(...p.tarifs.map(t => t.px)) : 0;
+                let mediaHtml = `<div class="product-placeholder"><i class="fa-solid fa-gem"></i><span>${p.cat}</span></div>`;
+                if (p.video) mediaHtml = `<video src="${p.video}" muted playsinline loop autoplay></video><div class="video-indicator"><i class="fa-solid fa-play"></i></div>`;
+                else if (p.img) mediaHtml = `<img src="${p.img}" alt="${p.nom}" loading="lazy">`;
+                return `
+                <div class="product-card" onclick="openProductDetail('${p.id}')">
+                    ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ""}
+                    <div class="product-img-wrap">${mediaHtml}</div>
+                    <div class="product-info">
+                        <h3>${p.nom}</h3>
+                        <p>${p.desc || ""}</p>
+                        <div class="product-price-row">
+                            <span class="product-price">${minPx > 0 ? "dès " + minPx + "€" : "Voir"}</span>
+                            <div class="quick-add-circle"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function openProductDetail(id) {
+            curProd = state.products.find(x => x.id === id);
+            if (!curProd) return;
+            curQty = 1;
+            document.getElementById("detailQtyVal").innerText = "1";
+            document.getElementById("detailTitle").innerText = curProd.nom;
+            document.getElementById("detailDesc").innerText = curProd.desc || "";
+            const badgeEl = document.getElementById("detailBadge");
+            if (curProd.badge) { badgeEl.style.display = "inline-block"; badgeEl.innerText = curProd.badge; }
+            else badgeEl.style.display = "none";
+
+            const mediaBox = document.getElementById("detailMediaContainer");
+            if (curProd.video) mediaBox.innerHTML = `<video src="${curProd.video}" controls playsinline autoplay loop></video>`;
+            else if (curProd.img) mediaBox.innerHTML = `<img src="${curProd.img}" alt="${curProd.nom}">`;
+            else mediaBox.innerHTML = `<div class="product-placeholder"><i class="fa-solid fa-gem" style="font-size:3.5rem;"></i><span>${curProd.cat}</span></div>`;
+
+            const gBox = document.getElementById("detailGrammage");
+            const tarifs = curProd.tarifs || [];
+            gBox.innerHTML = tarifs.map((t, idx) => `
+                <div class="grammage-btn ${idx === 0 ? "active" : ""}" onclick="selectGrammage('${t.p}', ${t.px}, this)">
+                    <span class="g-val">${t.p}</span>
+                    <span class="g-px">${t.px} €</span>
+                </div>`).join("");
+            if (tarifs.length > 0) { curPoids = tarifs[0].p; curPrix = tarifs[0].px; }
+            else { curPoids = "Unité"; curPrix = 0; }
+            updateDetailPrice();
+            switchPage("product-detail");
+        }
+
+        function selectGrammage(poids, prix, el) {
+            playSound("click");
+            curPoids = poids; curPrix = prix;
+            document.querySelectorAll(".grammage-btn").forEach(b => b.classList.remove("active"));
+            el.classList.add("active");
+            updateDetailPrice();
+        }
+
+        function adjQty(delta) {
+            playSound("click");
+            curQty = Math.max(1, curQty + delta);
+            document.getElementById("detailQtyVal").innerText = curQty;
+            updateDetailPrice();
+        }
+
+        function updateDetailPrice() {
+            document.getElementById("detailPriceDisplay").innerText = formatEur(curPrix * curQty);
+        }
+
+        /* =========================================
+           6. PANIER & CHECKOUT (REDIRECTION TELEGRAM)
+        ========================================= */
+        function addToCart() {
+            if (!curProd) return;
+            const existing = cart.find(i => i.id === curProd.id && i.poids === curPoids);
+            if (existing) existing.qty += curQty;
+            else cart.push({ id: curProd.id, nom: curProd.nom, poids: curPoids, prix: curPrix, qty: curQty, img: curProd.img || "", video: curProd.video || "" });
+            updateCart();
+            playSound("cart");
+            showToast(`${curProd.nom} (${curPoids}) ajouté !`, "fa-solid fa-basket-shopping");
+        }
+
+        function removeFromCart(idx) {
+            playSound("click");
+            cart.splice(idx, 1);
+            updateCart();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            playSound("click");
+            cart = [];
+            promoApplied = false;
+            updateCart();
+            showToast("Panier vidé", "fa-solid fa-trash-can");
+        }
+
+        function applyPromoCode() {
+            const code = (document.getElementById("promoInput").value || "").trim().toUpperCase();
+            const expected = (state.settings.promoCode || "").toUpperCase();
+            if (code && expected && code === expected) {
+                promoApplied = true;
+                updateCart();
+                playSound("success");
+                showToast(`Remise -${state.settings.promoPct}% appliquée !`);
+            } else {
+                promoApplied = false;
+                updateCart();
+                playSound("error");
+                showToast("Code promo invalide", "fa-solid fa-circle-exclamation");
+            }
+        }
+
+        function getCartTotals() {
+            const subtotal = cart.reduce((sum, i) => sum + i.prix * i.qty, 0);
+            const discount = promoApplied ? subtotal * ((state.settings.promoPct || 0) / 100) : 0;
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total };
+        }
+
+        function updateCart() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const badge = document.getElementById("navBadge");
+            badge.innerText = count;
+            badge.style.display = count > 0 ? "flex" : "none";
+
+            const container = document.getElementById("cartItemsContainer");
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="glass-panel" style="text-align:center; color:var(--text-muted);">Votre panier est vide.</div>`;
+            } else {
+                container.innerHTML = cart.map((i, idx) => `
+                    <div class="cart-item">
+                        <div class="cart-item-thumb">
+                            ${i.img ? `<img src="${i.img}" alt="">` : (i.video ? `<video src="${i.video}" muted></video>` : `<i class="fa-solid fa-gem"></i>`)}
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${i.nom}</h4>
+                            <span class="poids">${i.poids}</span>
+                            <div class="prix-calc">${i.qty} x ${formatEur(i.prix)}</div>
+                            <div class="prix-total">${formatEur(i.qty * i.prix)}</div>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" style="background:transparent; border:none; color:#ff4d4d; font-size:1.1rem; cursor:pointer; padding:6px;"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>`).join("");
+            }
+
+            const { subtotal, discount, total } = getCartTotals();
+            document.getElementById("cartSubtotal").innerText = formatEur(subtotal);
+            document.getElementById("promoRow").style.display = promoApplied && discount > 0 ? "flex" : "none";
+            document.getElementById("cartDiscount").innerText = "-" + formatEur(discount);
+            document.getElementById("cartTotal").innerText = formatEur(total);
+            document.getElementById("checkoutFinalTotal").innerText = formatEur(total);
+        }
+
+        function goToCheckout() {
+            if (cart.length === 0) { playSound("error"); showToast("Ajoutez un produit d'abord", "fa-solid fa-circle-exclamation"); return; }
+            switchPage("checkout");
+        }
+
+        function setMode(mode) {
+            playSound("click");
+            deliveryMode = mode;
+            document.getElementById("modePickup").classList.toggle("selected", mode === "pickup");
+            document.getElementById("modeDelivery").classList.toggle("selected", mode === "delivery");
+            document.getElementById("deliveryFields").style.display = mode === "delivery" ? "block" : "none";
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+            const { total, discount } = getCartTotals();
+            const addr = document.getElementById("orderAddress").value.trim();
+            const notes = document.getElementById("orderNotes").value.trim();
+            if (deliveryMode === "delivery" && !addr) {
+                playSound("error");
+                showToast("Adresse requise pour la livraison", "fa-solid fa-circle-exclamation");
+                return;
+            }
+            const lines = cart.map(i => `• ${i.qty}x ${i.nom} (${i.poids}) = ${formatEur(i.qty * i.prix)}`).join("\n");
+            let msg = `🛒 NOUVELLE COMMANDE - ${state.settings.clubTitle}\nClient : ${tgUserTag}\nMode : ${deliveryMode === "delivery" ? "LIVRAISON" : "SUR PLACE (Bordeaux)"}\n`;
+            if (deliveryMode === "delivery") msg += `Adresse : ${addr}\n${notes ? "Notes : " + notes + "\n" : ""}`;
+            msg += `\n${lines}\n`;
+            if (promoApplied && discount > 0) msg += `\nRemise (${state.settings.promoCode}) : -${formatEur(discount)}`;
+            msg += `\nTOTAL : ${formatEur(total)}`;
+
+            // Copie la commande puis redirige vers Telegram avec le message pré-rempli
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(msg).catch(() => {});
+            }
+            const baseTg = (state.links.telegram || "https://t.me/paul3300").replace(/\?.*$/, "");
+            const tgUrl = `${baseTg}?text=${encodeURIComponent(msg)}`;
+            if (tg?.openTelegramLink) {
+                tg.openTelegramLink(tgUrl);
+            } else {
+                window.open(tgUrl, "_blank");
+            }
+            playSound("success");
+            showToast("Redirection vers @paul3300...");
+        }
+
+        /* =========================================
+           7. ADMIN PANEL (PIN, THEMES, PRODUITS, LIENS)
+        ========================================= */
+        function openPinModal() {
+            playSound("click");
+            document.getElementById("pinInput").value = "";
+            openModal("pinModal");
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById("pinInput").value.trim();
+            if (val === (state.settings.pinCode || "2468")) {
+                closeModal("pinModal");
+                populateAdminFields();
+                switchPage("admin");
+                playSound("success");
+            } else {
+                playSound("error");
+                showToast("Code PIN incorrect", "fa-solid fa-lock");
             }
         }
 
@@ -2014,13 +2224,15 @@
                 </div>`).join("");
         }
 
+        function previewAdminLogo(url) {
+            if (url) document.getElementById("adminLogoPreview").src = url;
+        }
+
         function populateAdminFields() {
             renderThemeGrid();
             renderAdminProductList();
-            document.getElementById("adminLinkTg").value = state.links.telegram || "";
-            document.getElementById("adminLinkPotato").value = state.links.potato || "";
-            document.getElementById("adminLinkSignal").value = state.links.signal || "";
-            document.getElementById("adminLinkWa").value = state.links.whatsapp || "";
+            document.getElementById("adminLinkTg").value = state.links.telegram || "https://t.me/paul3300";
+            document.getElementById("adminLinkPotato").value = state.links.potato || "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww";
             document.getElementById("adminClubTitle").value = state.settings.clubTitle || "";
             document.getElementById("adminClubSubtitle").value = state.settings.clubSubtitle || "";
             document.getElementById("adminStatusText").value = state.settings.statusText || "";
@@ -2033,6 +2245,7 @@
 
         function renderAdminProductList() {
             const c = document.getElementById("adminProductList");
+            if (!c) return;
             c.innerHTML = state.products.map(p => `
                 <div class="admin-list-item">
                     <div>
@@ -2043,6 +2256,58 @@
                         <button onclick="editAdminProduct('${p.id}')" style="color:var(--accent);"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteAdminProduct('${p.id}')" style="color:#ff4d4d;"><i class="fa-solid fa-trash"></i></button>
                     </div>
+                </div>`).join("");
+        }
+
+        function openAdminProductForm() {
+            document.getElementById("adminFormTitle").innerText = "Ajouter un produit";
+            document.getElementById("adminProdId").value = "";
+            document.getElementById("adminProdNom").value = "";
+            document.getElementById("adminProdDesc").value = "";
+            document.getElementById("adminProdCat").value = "120U";
+            document.getElementById("adminProdBadge").value = "";
+            document.getElementById("adminProdMediaUrl").value = "";
+            document.getElementById("adminProdMediaFile").value = "";
+            document.getElementById("adminTarifsContainer").innerHTML = "";
+            addTarifRow();
+            document.getElementById("adminFormSection").style.display = "block";
+        }
+
+        function closeAdminProductForm() {
+            document.getElementById("adminFormSection").style.display = "none";
+        }
+
+        function editAdminProduct(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById("adminFormTitle").innerText = "Modifier un produit";
+            document.getElementById("adminProdId").value = p.id;
+            document.getElementById("adminProdNom").value = p.nom;
+            document.getElementById("adminProdDesc").value = p.desc || "";
+            document.getElementById("adminProdCat").value = p.cat || "120U";
+            document.getElementById("adminProdBadge").value = p.badge || "";
+            document.getElementById("adminProdMediaUrl").value = p.video || p.img || "";
+            document.getElementById("adminTarifsContainer").innerHTML = "";
+            (p.tarifs || []).forEach(t => addTarifRow(t.p, t.px));
+            if (!(p.tarifs || []).length) addTarifRow();
+            document.getElementById("adminFormSection").style.display = "block";
+        }
+
+        function addTarifRow(pVal = "", pxVal = "") {
+            const c = document.getElementById("adminTarifsContainer");
+            const row = document.createElement("div");
+            row.className = "tarif-row";
+            row.innerHTML = `<input type="text" class="t-p" placeholder="Ex: 10G" value="${pVal}"><input type="number" class="t-px" placeholder="Prix €" value="${pxVal}">`;
+            c.appendChild(row);
+        }
+
+        function previewUploadedMedia(input) {
+            if (!input.files || !input.files[0]) return;
+            const reader = new FileReader();
+            reader.onload = e => { document.getElementById("adminProdMediaUrl").value = e.target.result; };
+            reader.readAsDataURL(input.files[0]);
+        }
+
         async function saveAdminProduct() {
             const id = document.getElementById("adminProdId").value || "";
             const nom = document.getElementById("adminProdNom").value.trim();
@@ -2050,8 +2315,6 @@
 
             let mediaUrl = document.getElementById("adminProdMediaUrl").value.trim();
             const fileInput = document.getElementById("adminProdMediaFile");
-
-            // Upload sur Firebase Storage si un fichier local est sélectionné
             if (fileInput && fileInput.files && fileInput.files.length > 0 && storage) {
                 const file = fileInput.files[0];
                 try {
@@ -2059,9 +2322,7 @@
                     const storageRef = storage.ref("media/" + Date.now() + "_" + file.name);
                     await storageRef.put(file);
                     mediaUrl = await storageRef.getDownloadURL();
-                } catch (err) {
-                    console.warn("Erreur Storage, fallback URL/DataURL :", err);
-                }
+                } catch (err) { console.warn("Erreur Storage, fallback URL/DataURL :", err); }
             }
 
             const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(mediaUrl) || mediaUrl.startsWith("data:video/");
@@ -2072,27 +2333,18 @@
                 if (p && !isNaN(px)) tarifs.push({ p, px });
             });
             const obj = {
-                nom,
-                desc: document.getElementById("adminProdDesc").value.trim(),
+                nom, desc: document.getElementById("adminProdDesc").value.trim(),
                 cat: document.getElementById("adminProdCat").value,
                 badge: document.getElementById("adminProdBadge").value.trim(),
-                img: isVideo ? "" : mediaUrl,
-                video: isVideo ? mediaUrl : "",
-                tarifs
+                img: isVideo ? "" : mediaUrl, video: isVideo ? mediaUrl : "", tarifs
             };
 
             let finalId = id || ("p_" + Date.now());
             if (db) {
                 try {
-                    if (id) {
-                        await db.collection("products").doc(id).set(obj, { merge: true });
-                    } else {
-                        const docRef = await db.collection("products").add(obj);
-                        finalId = docRef.id;
-                    }
-                } catch (err) {
-                    console.warn("Erreur sauvegarde produit Firestore :", err);
-                }
+                    if (id) await db.collection("products").doc(id).set(obj, { merge: true });
+                    else { const docRef = await db.collection("products").add(obj); finalId = docRef.id; }
+                } catch (err) { console.warn("Erreur sauvegarde produit Firestore :", err); }
             }
 
             const localObj = { id: finalId, ...obj };
@@ -2100,46 +2352,29 @@
             if (idx >= 0) state.products[idx] = localObj;
             else state.products.push(localObj);
 
-            saveState();
-            renderProducts();
-            renderAdminProductList();
-            closeAdminProductForm();
-            playSound("success");
-            showToast("Produit enregistré !");
+            saveState(); renderProducts(); renderAdminProductList(); closeAdminProductForm();
+            playSound("success"); showToast("Produit enregistré !");
         }
 
         async function deleteAdminProduct(id) {
             if (db) {
-                try {
-                    await db.collection("products").doc(id).delete();
-                } catch (err) {
-                    console.warn("Erreur suppression Firestore :", err);
-                }
+                try { await db.collection("products").doc(id).delete(); }
+                catch (err) { console.warn("Erreur suppression Firestore :", err); }
             }
             state.products = state.products.filter(x => x.id !== id);
-            saveState();
-            renderProducts();
-            renderAdminProductList();
-            playSound("click");
-            showToast("Produit supprimé", "fa-solid fa-trash-can");
+            saveState(); renderProducts(); renderAdminProductList();
+            playSound("click"); showToast("Produit supprimé", "fa-solid fa-trash-can");
         }
 
         async function saveAdminLinks() {
-            state.links.telegram = document.getElementById("adminLinkTg").value.trim();
-            state.links.potato = document.getElementById("adminLinkPotato").value.trim();
-            state.links.signal = document.getElementById("adminLinkSignal").value.trim();
-            state.links.whatsapp = document.getElementById("adminLinkWa").value.trim();
+            state.links.telegram = document.getElementById("adminLinkTg").value.trim() || "https://t.me/paul3300";
+            state.links.potato = document.getElementById("adminLinkPotato").value.trim() || "https://tatohome.org/joinchat/tUFH4Ndktk3JYLnIDZRsww";
             if (db) {
-                try {
-                    await db.collection("settings").doc("links").set(state.links, { merge: true });
-                } catch (err) {
-                    console.warn("Erreur sauvegarde liens Firestore :", err);
-                }
+                try { await db.collection("settings").doc("links").set(state.links, { merge: true }); }
+                catch (err) { console.warn("Erreur sauvegarde liens Firestore :", err); }
             }
-            saveState();
-            applyBrandingAndLinks();
-            playSound("success");
-            showToast("Liens mis à jour !");
+            saveState(); applyBrandingAndLinks();
+            playSound("success"); showToast("Liens mis à jour !");
         }
 
         async function saveAdminSettings() {
@@ -2151,34 +2386,22 @@
             state.settings.promoPct = parseFloat(document.getElementById("adminPromoPct").value) || 0;
             state.settings.pinCode = document.getElementById("adminPinCode").value.trim() || "2468";
             if (db) {
-                try {
-                    await db.collection("settings").doc("config").set(
-                        { theme: state.theme, settings: state.settings },
-                        { merge: true }
-                    );
-                } catch (err) {
-                    console.warn("Erreur sauvegarde config Firestore :", err);
-                }
+                try { await db.collection("settings").doc("config").set({ theme: state.theme, settings: state.settings }, { merge: true }); }
+                catch (err) { console.warn("Erreur sauvegarde config Firestore :", err); }
             }
-            saveState();
-            applyBrandingAndLinks();
-            playSound("success");
-            showToast("Configuration sauvegardée !");
+            saveState(); applyBrandingAndLinks();
+            playSound("success"); showToast("Configuration sauvegardée !");
         }
 
         function resetAllData() {
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState();
-            applyTheme(state.theme);
-            applyBrandingAndLinks();
-            renderProducts();
-            populateAdminFields();
-            playSound("success");
-            showToast("Menu & paramètres réinitialisés");
+            saveState(); applyTheme(state.theme); applyBrandingAndLinks();
+            renderProducts(); populateAdminFields();
+            playSound("success"); showToast("Menu & paramètres réinitialisés");
         }
 
         /* =========================================
-           9. DÉMARRAGE
+           8. DÉMARRAGE
         ========================================= */
         window.onload = () => {
             if (tg) {
